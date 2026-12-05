@@ -18,7 +18,7 @@
   h1 { margin: 0 0 var(--site-space-2); font-family: var(--site-font-pixel); font-size: var(--site-step-heading); font-weight: var(--site-weight-normal); font-variant-ligatures: none; }
   main > p { max-width: var(--site-measure); margin: 0 0 var(--site-space-5); }
   .figures {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--site-measure) / 3)), 1fr));
     gap: var(--site-space-4); margin: 0; padding: 0; list-style: none;
     /* The kernel's palette hooks, on the site's tokens: plates take the frame's ground. */
     --hairline-plate: var(--px-plate);
@@ -33,7 +33,7 @@
   .cap { padding: var(--site-space-2) var(--site-space-3) var(--site-space-3); border-top: var(--site-rule-width) solid var(--site-color-rule); }
   .cap header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--site-space-2); }
   .cap h2 { margin: 0; font-family: var(--site-font-pixel); font-size: var(--site-step-item); font-weight: var(--site-weight-normal); font-variant-ligatures: none; }
-  .cap output { color: var(--site-color-muted); font: var(--site-step--1) / 1 var(--site-font-mono); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  .cap output { color: var(--site-color-muted); font: var(--site-step--1) / var(--site-leading-tight) var(--site-font-mono); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
   .cap p { margin: var(--site-space-1) 0 0; color: var(--site-color-muted); font-size: var(--site-step--1); line-height: var(--site-leading-body); text-wrap: pretty; }
   .credit { margin: var(--site-space-5) 0 0; color: var(--site-color-muted); font-size: var(--site-step--1); }
   #error:empty { display: none; }
