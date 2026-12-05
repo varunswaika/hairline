@@ -10,11 +10,16 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://varunswaika.github.io/varun-ui/shell/shell.css">
 <script type="module" src="https://varunswaika.github.io/varun-ui/shell/shell.js"></script>
+<script>
+  // Framed on another page (a project page), the page names it: hide this title.
+  if (window.self !== window.top) document.documentElement.dataset.embedded = "";
+</script>
 <style>
   * { box-sizing: border-box; }
   html { background: var(--site-color-bg); }
   body { margin: 0; color: var(--site-color-fg); font-family: var(--site-font-body); }
   main { max-width: var(--site-page); margin: 0 auto; padding: var(--site-space-5); }
+  [data-embedded] h1 { display: none; }
   h1 { margin: 0 0 var(--site-space-2); font-family: var(--site-font-pixel); font-size: var(--site-step-heading); font-weight: var(--site-weight-normal); font-variant-ligatures: none; }
   main > p { max-width: var(--site-measure); margin: 0 0 var(--site-space-5); }
   .figures {
