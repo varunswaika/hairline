@@ -4,33 +4,1648 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hairline figures</title>
+<meta name="description" content="Six line drawings that move under your pointer.">
+<meta name="color-scheme" content="light">
+<meta name="project" content="hairline">
 <link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://varunswaika.github.io/varun-ui/shell/shell.css">
+<script type="module" src="https://varunswaika.github.io/varun-ui/shell/shell.js"></script>
 <style>
-  :root { color-scheme: light dark; --ground: #ffffff; --ink: #232327; --muted: #6f6f78; --line: #e0e0e4; }
-  @media (prefers-color-scheme: dark) { :root { --ground: #08090a; --ink: #d0d6e0; --muted: #8a8c95; --line: #29292d; } }
-  body { margin: 0; padding: 48px 16px; background: var(--ground); color: var(--ink);
-    font: 15px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { max-width: 640px; margin: 0 auto; }
-  h1 { font-size: 22px; font-weight: 600; margin: 0 0 8px; }
-  p { color: var(--muted); margin: 0 0 24px; }
-  ul { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-  li { border-bottom: 1px solid var(--line); padding: 14px 0; }
-  a { color: var(--ink); font: 14px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  li span { display: block; color: var(--muted); }
+  * { box-sizing: border-box; }
+  html { background: var(--site-color-bg); }
+  body { margin: 0; color: var(--site-color-fg); font-family: var(--site-font-body); }
+  main { max-width: var(--site-page); margin: 0 auto; padding: var(--site-space-5); }
+  h1 { margin: 0 0 var(--site-space-2); font-family: var(--site-font-pixel); font-size: var(--site-step-heading); font-weight: var(--site-weight-normal); font-variant-ligatures: none; }
+  main > p { max-width: var(--site-measure); margin: 0 0 var(--site-space-5); }
+  .figures {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--site-space-4); margin: 0; padding: 0; list-style: none;
+    /* The kernel's palette hooks, on the site's tokens: plates take the frame's ground. */
+    --hairline-plate: var(--px-plate);
+    --hairline-hi: var(--site-color-fg);
+    --hairline-edge: var(--site-color-muted);
+    --hairline-mid: var(--px-sunflower-deep);
+    --hairline-lo: var(--px-frame-line);
+  }
+  .figures > li { display: flex; flex-direction: column; }
+  .figures [data-hairline] { width: 100%; }
+  .figures [data-hairline]:focus-visible { outline: var(--site-focus-width) solid var(--site-color-focus); outline-offset: calc(-1 * var(--site-focus-width)); }
+  .cap { padding: var(--site-space-2) var(--site-space-3) var(--site-space-3); border-top: var(--site-rule-width) solid var(--site-color-rule); }
+  .cap header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--site-space-2); }
+  .cap h2 { margin: 0; font-family: var(--site-font-pixel); font-size: var(--site-step-item); font-weight: var(--site-weight-normal); font-variant-ligatures: none; }
+  .cap output { color: var(--site-color-muted); font: var(--site-step--1) / 1 var(--site-font-mono); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+  .cap p { margin: var(--site-space-1) 0 0; color: var(--site-color-muted); font-size: var(--site-step--1); line-height: var(--site-leading-body); text-wrap: pretty; }
+  .credit { margin: var(--site-space-5) 0 0; color: var(--site-color-muted); font-size: var(--site-step--1); }
+  #error:empty { display: none; }
 </style>
 </head>
 <body>
 <main>
 <h1>Hairline figures</h1>
-<p>Six isometric line drawings that move with the pointer. Built with the <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine. <a href="https://github.com/VarunAgarwalOfficial/hairline">Source</a>.</p>
-<ul>
-  <li><a href="hairline-bloom.html">bloom</a><span>Shrubs round a house grow where the pointer waters the garden.</span></li>
-  <li><a href="hairline-flip.html">flip</a><span>A clamshell phone whose lid swings open and shut as the pointer moves across.</span></li>
-  <li><a href="hairline-snap.html">snap</a><span>A flip phone that opens on hover; its buttons can be pressed by click or keyboard.</span></li>
-  <li><a href="hairline-storeys.html">storeys</a><span>A two-storey house that opens into layers as the pointer moves up.</span></li>
-  <li><a href="hairline-swings.html">swings</a><span>A swing set with four kids; the swing under the pointer is pushed and its neighbours follow.</span></li>
-  <li><a href="hairline-two-swings.html">two-swings</a><span>Two kids on swings; hovering pushes one, and the other follows.</span></li>
+<p>Six line drawings that move under your pointer. Hover over one, or drag across it on a phone.</p>
+<ul class="figures">
+  <li class="px-frame" data-figure="bloom"><div class="stage"></div><div class="cap"><header><h2>Bloom</h2><output aria-live="off"></output></header><p>Shrubs round a house grow where the pointer waters the garden.</p></div></li>
+  <li class="px-frame" data-figure="flip"><div class="stage"></div><div class="cap"><header><h2>Flip</h2><output aria-live="off"></output></header><p>A clamshell phone whose lid swings open and shut as the pointer moves across.</p></div></li>
+  <li class="px-frame" data-figure="snap"><div class="stage"></div><div class="cap"><header><h2>Snap</h2><output id="read" aria-live="off"></output></header><p>A flip phone that opens on hover. Its buttons press by click or keyboard.</p></div></li>
+  <li class="px-frame" data-figure="storeys"><div class="stage"></div><div class="cap"><header><h2>Storeys</h2><output aria-live="off"></output></header><p>A two-storey house that opens into layers as the pointer moves up.</p></div></li>
+  <li class="px-frame" data-figure="swings"><div class="stage"></div><div class="cap"><header><h2>Swings</h2><output aria-live="off"></output></header><p>Four kids on a swing set. The swing under the pointer is pushed and its neighbours follow.</p></div></li>
+  <li class="px-frame" data-figure="two-swings"><div class="stage"></div><div class="cap"><header><h2>Two swings</h2><output aria-live="off"></output></header><p>Two kids on swings. Hovering pushes one, and the other follows.</p></div></li>
 </ul>
+<p id="error" class="credit" role="alert"></p>
+<p class="credit">Drawn with Lucas Marques's <a href="https://github.com/lucasmarkes/hairline">Hairline</a> engine. <a href="https://github.com/varunswaika/hairline">Source</a>.</p>
 </main>
+<!-- build-index.mjs fills the kernel and figure slots below from kernel.js and the six <name>.js files. -->
+<script id="hl-kernel">
+/* hairline kernel sha256:8e2abcbdf63c7755195ee942c39e9c8ea6a539d1147e986dd1c153559121f075 */
+/*
+ * HL: everything a figure may call. Read this index; the code under it is the
+ * package's src/core, unchanged, and a figure should not need to read it.
+ *
+ * Every figure is drawn in a 400 × 320 viewBox. World space is x/y on the
+ * ground and z up. Plates are filled with the ground colour and painted back
+ * to front, so a nearer one covers a farther one: append in that order. At
+ * the default camera, Cam(45, 0.5, S), +x runs down to the right and +y down
+ * to the left, so the corner with the largest x and y is nearest the viewer:
+ * append by ascending x + y, from the far corner (smallest x and y) to it.
+ *
+ * Camera
+ *   Cam(azDeg, k, S)                       a camera: azimuth in degrees, k = sin(elevation) (0.5 is the 2:1 view), S = scale
+ *   fit(C, points, cx, cy)                 centres the box of [x, y, z] points on (cx, cy); call it once, before proj
+ *                                          it only centres, it never scales: choose S by trying values, with the most extreme pose in points.
+ *                                          The six figures use S 1.42 to 2.12; the boxes they fit come out 230 to 310 wide and 180 to 245 tall
+ *   proj(C)                                returns P(x, y, z), which gives [sx, sy]
+ *   unproj(C, sx, sy, z)                   the world [x, y] under a screen point, on the plane at height z
+ *   facing(C)                              returns front(sample): whether a ring sample faces the camera
+ * Rounded solids
+ *   rrect(u0, v0, u1, v1, r, n)            a rounded rectangle, as a ring of samples {u, v, nu, nv}
+ *   circ(R, n)                             a circle, as a ring
+ *   rings(x0, y0, x1, y1, r, b)            [ring, inner]: a rounded footprint and its crease ring, inset by b
+ *                                          r, the corner radius, is cut to half the shorter side. b, the crease's inset in world units
+ *                                          (0.6 to 2.2 in the figures), must stay under half the shorter side or the crease turns inside out
+ *   prism(P, front, ring, inner, z0, z1)   {sil, crease}: a solid standing from z0 to z1, as two path strings
+ *   ringAt(P, ring, z)                     the ring's points, projected at height z
+ *   run(ring, keep)                        the one cyclic run of samples that pass keep
+ *   hull(points)                           the convex hull of screen points
+ *   extremes(P, ring)                      [left, right, nearest] samples: where dashed drops fall from
+ *   fillet(points, radii, n)               rounds every vertex of a closed polygon; returns the new points
+ *                                          radii is an array, one radius per vertex, each cut to half its shorter edge; a single number gives NaN.
+ *                                          n is the steps round each corner, default 4: each vertex becomes n + 1 points
+ *   ghost(P, front, ring, z0, depth)       a reflection's path {d, y0, y1}; reflect() draws it for you
+ * Paths and numbers
+ *   poly(points)                           a closed path string
+ *   open(points)                           an open polyline string
+ *   seg(a, b)                              one segment between two screen points [sx, sy], as its own subpath; project world points with P first
+ *   clamp(v, a, b)
+ *   lerp(a, b, t)
+ *   rad(deg)
+ *   r2(n)                                  two decimals
+ * The continuous clock: one spring per moving number
+ *   spring(x, opts)                        at rest on x; write .t to retarget; opts {k, c, m, eps}, default k 100, c 18, m 1
+ *   stepS(sp, dt)                          advances by dt seconds; returns whether it is still moving
+ * The discrete clock: a 700ms tween on (.32, .72, 0, 1)
+ *   tween(v, dur)                          at rest on v; dur defaults to 700 (ms)
+ *   tset(tw, to, now, delay)               retargets from where it is, after delay ms: the stagger
+ *                                          the same target again does nothing, so calling it on every pointer move is safe
+ *   tval(tw, now)                          its value at now
+ *   tdone(tw, now)                         whether it has landed
+ *   bezier(x1, y1, x2, y2)                 a CSS cubic-bezier, as a function of progress
+ *   EASE_LIFT                              the lift curve itself
+ *   reducedMotion()                        true when the reader asked for less motion; springs and tweens already land at once
+ *   setReducedMotion(on)                   the loop's business, not a figure's
+ * Drawing
+ *   mk(tag, attrs, parent)                 one svg element: the only way a figure makes a node
+ *   solid(parent)                          {g, sil, cr}: a group holding a silhouette path and a crease path
+ *   put(solid, paths)                      writes prism()'s {sil, crease} into solid()'s {sil, cr}: sil into sil, crease into cr
+ *   flatDot(parent, C, r, cls)             a dot lying on the ground plane; cls is "dot", "dot m" or "dot off"
+ *   place(el, point)                       moves a dot or a circle to [sx, sy]
+ *   reflect(svg, parent, P, front, ring, z0, depth)   a fading mirror under a solid
+ *   fade(svg, y0, y1, a0)                  a vertical fade, as a mask; returns the value for a mask attribute
+ * Life
+ *   register(stage, tick)                  joins the one frame loop; tick(dt in seconds, now in ms) returns true to ask for another frame; gives {wake, unregister}
+ *   pointer(stage, handlers)               {move(point), down(point), leave()}, points in viewBox units; returns its disposer
+ *   disposer()                             {add, on, dispose}: collects tear-down, so destroy is bag.dispose
+ * The bench's business, not a figure's
+ *   css(lightDark)
+ *   inject(root)
+ *
+ * Classes, on path, polygon, ellipse and line. They are the whole palette; a
+ * figure sets no colour, width or fill of its own.
+ *     (none)   filled with the ground colour, medium stroke
+ *     sil      the silhouette's stroke        hi    the bright stroke: the only highlight
+ *     lo       the dim stroke                 nf    no fill        fo   fill only, no stroke
+ *     dash     a dashed guide
+ *     dot      a bright dot                   dot m   a medium dot     dot off   a dim dot
+ */
+var HL = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // packages/hairline/src/core/kernel.ts
+  var kernel_exports = {};
+  __export(kernel_exports, {
+    Cam: () => Cam,
+    EASE_LIFT: () => EASE_LIFT,
+    bezier: () => bezier,
+    circ: () => circ,
+    clamp: () => clamp,
+    css: () => css,
+    disposer: () => disposer,
+    extremes: () => extremes,
+    facing: () => facing,
+    fade: () => fade,
+    fillet: () => fillet,
+    fit: () => fit,
+    flatDot: () => flatDot,
+    ghost: () => ghost,
+    hull: () => hull,
+    inject: () => inject,
+    lerp: () => lerp,
+    mk: () => mk,
+    open: () => open,
+    place: () => place,
+    pointer: () => pointer,
+    poly: () => poly,
+    prism: () => prism,
+    proj: () => proj,
+    put: () => put,
+    r2: () => r2,
+    rad: () => rad,
+    reducedMotion: () => reducedMotion,
+    reflect: () => reflect,
+    register: () => register,
+    ringAt: () => ringAt,
+    rings: () => rings,
+    rrect: () => rrect,
+    run: () => run,
+    seg: () => seg,
+    setReducedMotion: () => setReducedMotion,
+    solid: () => solid,
+    spring: () => spring,
+    stepS: () => stepS,
+    tdone: () => tdone,
+    tset: () => tset,
+    tval: () => tval,
+    tween: () => tween,
+    unproj: () => unproj
+  });
+
+  // packages/hairline/src/core/iso.ts
+  var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  var lerp = (a, b, t) => a + (b - a) * t;
+  var rad = (d) => d * Math.PI / 180;
+  var r2 = (n) => Math.round(n * 100) / 100;
+  var poly = (pts) => "M" + pts.map((p) => r2(p[0]) + " " + r2(p[1])).join("L") + "Z";
+  var seg = (a, b) => `M${r2(a[0])} ${r2(a[1])}L${r2(b[0])} ${r2(b[1])}`;
+  var open = (pts) => pts.length < 2 ? "" : "M" + pts.map((p) => r2(p[0]) + " " + r2(p[1])).join("L");
+  var Cam = (azDeg, k, S) => ({ az: rad(azDeg), k, S, ox: 0, oy: 0 });
+  function proj(C) {
+    const c = Math.cos(C.az), s = Math.sin(C.az), zf = Math.sqrt(1 - C.k * C.k);
+    return (x, y, z) => {
+      const X = x * c - y * s, Y = x * s + y * c;
+      return [C.ox + C.S * X, C.oy + C.S * (Y * C.k - z * zf)];
+    };
+  }
+  function unproj(C, sx, sy, z) {
+    const c = Math.cos(C.az), s = Math.sin(C.az), zf = Math.sqrt(1 - C.k * C.k);
+    const X = (sx - C.ox) / C.S, Y = ((sy - C.oy) / C.S + z * zf) / C.k;
+    return [X * c + Y * s, -X * s + Y * c];
+  }
+  function fit(C, pts, cx, cy) {
+    C.ox = 0;
+    C.oy = 0;
+    const P = proj(C);
+    let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+    for (const p of pts) {
+      const q = P(p[0], p[1], p[2]);
+      a = Math.min(a, q[0]);
+      b = Math.max(b, q[0]);
+      c = Math.min(c, q[1]);
+      d = Math.max(d, q[1]);
+    }
+    C.ox = cx - (a + b) / 2;
+    C.oy = cy - (c + d) / 2;
+  }
+  function rrect(u0, v0, u1, v1, r, n = 4) {
+    r = Math.max(0, Math.min(r, (u1 - u0) / 2, (v1 - v0) / 2));
+    const out = [];
+    for (const [cu, cv, a0] of [[u1 - r, v1 - r, 0], [u0 + r, v1 - r, 90], [u0 + r, v0 + r, 180], [u1 - r, v0 + r, 270]])
+      for (let k = 0; k <= n; k++) {
+        const a = rad(a0 + 90 * k / n), ca = Math.cos(a), sa = Math.sin(a);
+        out.push({ u: cu + r * ca, v: cv + r * sa, nu: ca, nv: sa });
+      }
+    return out;
+  }
+  function circ(R, n = 96) {
+    const out = [];
+    for (let k = 0; k < n; k++) {
+      const a = k / n * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a);
+      out.push({ u: R * ca, v: R * sa, nu: ca, nv: sa });
+    }
+    return out;
+  }
+  function hull(input) {
+    const pts = input.slice().sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const x = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [], up = [];
+    for (const p of pts) {
+      while (lo.length > 1 && x(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop();
+      lo.push(p);
+    }
+    for (let i = pts.length - 1; i >= 0; i--) {
+      const p = pts[i];
+      while (up.length > 1 && x(up[up.length - 2], up[up.length - 1], p) <= 0) up.pop();
+      up.push(p);
+    }
+    lo.pop();
+    up.pop();
+    return lo.concat(up);
+  }
+  var ringAt = (P, ring, z) => ring.map((q) => P(q.u, q.v, z));
+  var facing = (C) => {
+    const s = Math.sin(C.az), c = Math.cos(C.az);
+    return (q) => q.nu * s + q.nv * c >= -1e-6;
+  };
+  function run(ring, keep) {
+    const n = ring.length;
+    let s = -1;
+    for (let i = 0; i < n; i++) if (keep(ring[i]) && !keep(ring[(i + n - 1) % n])) {
+      s = i;
+      break;
+    }
+    if (s < 0) return keep(ring[0]) ? ring.slice() : [];
+    const out = [];
+    for (let k = 0; k < n && keep(ring[(s + k) % n]); k++) out.push(ring[(s + k) % n]);
+    return out;
+  }
+  function prism(P, front, ring, inner, z0, z1) {
+    return {
+      sil: poly(hull(ringAt(P, ring, z1).concat(ringAt(P, ring, z0)))),
+      crease: inner ? open(ringAt(P, run(inner, front), z1)) : ""
+    };
+  }
+  var rings = (x0, y0, x1, y1, r, b) => [
+    rrect(x0, y0, x1, y1, r),
+    rrect(x0 + b, y0 + b, x1 - b, y1 - b, Math.max(0.3, r - b))
+  ];
+  function extremes(P, ring) {
+    const pr = ring.map((q) => P(q.u, q.v, 0));
+    let a = 0, b = 0, c = 0;
+    pr.forEach((p, k) => {
+      if (p[0] < pr[a][0]) a = k;
+      if (p[0] > pr[b][0]) b = k;
+      if (p[1] > pr[c][1]) c = k;
+    });
+    return [ring[a], ring[b], ring[c]];
+  }
+  function fillet(pts, rs, n = 4) {
+    const m = pts.length, out = [];
+    for (let i = 0; i < m; i++) {
+      const a = pts[(i + m - 1) % m], p = pts[i], b = pts[(i + 1) % m];
+      const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+      const t = Math.min(rs[i], la / 2, lb / 2);
+      const p1 = [p[0] + (a[0] - p[0]) / la * t, p[1] + (a[1] - p[1]) / la * t];
+      const p2 = [p[0] + (b[0] - p[0]) / lb * t, p[1] + (b[1] - p[1]) / lb * t];
+      for (let k = 0; k <= n; k++) {
+        const s = k / n, w = 1 - s;
+        out.push([w * w * p1[0] + 2 * w * s * p[0] + s * s * p2[0], w * w * p1[1] + 2 * w * s * p[1] + s * s * p2[1]]);
+      }
+    }
+    return out;
+  }
+  function ghost(P, front, ring, z0, depth) {
+    const f = run(ring, front), lowP = ringAt(P, f, z0 - depth);
+    return {
+      d: open(lowP) + [f[0], f[f.length - 1]].map((q) => seg(P(q.u, q.v, z0), P(q.u, q.v, z0 - depth))).join(""),
+      y0: Math.min(...ringAt(P, f, z0).map((p) => p[1])),
+      y1: Math.max(...lowP.map((p) => p[1])) + 2
+    };
+  }
+
+  // packages/hairline/src/core/motion.ts
+  var reduced = false;
+  var setReducedMotion = (on) => {
+    reduced = on;
+  };
+  var reducedMotion = () => reduced;
+  function spring(x, o = {}) {
+    return { x, v: 0, t: x, k: o.k ?? 100, c: o.c ?? 18, m: o.m ?? 1, eps: o.eps ?? 0.01 };
+  }
+  function stepS(sp, dt) {
+    if (reduced) {
+      sp.x = sp.t;
+      sp.v = 0;
+      return false;
+    }
+    const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      const a = (-sp.k * (sp.x - sp.t) - sp.c * sp.v) / sp.m;
+      sp.v += a * h;
+      sp.x += sp.v * h;
+    }
+    if (Math.abs(sp.x - sp.t) < sp.eps && Math.abs(sp.v) < sp.eps * 10) {
+      sp.x = sp.t;
+      sp.v = 0;
+      return false;
+    }
+    return true;
+  }
+  function bezier(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const X = (u) => ((ax * u + bx) * u + cx) * u;
+    const Y = (u) => ((ay * u + by) * u + cy) * u;
+    const dX = (u) => (3 * ax * u + 2 * bx) * u + cx;
+    return (t) => {
+      if (t <= 0) return 0;
+      if (t >= 1) return 1;
+      let u = t;
+      for (let i = 0; i < 8; i++) {
+        const e = X(u) - t;
+        if (Math.abs(e) < 1e-5) break;
+        const d = dX(u);
+        if (Math.abs(d) < 1e-6) break;
+        u -= e / d;
+      }
+      if (!(u >= 0 && u <= 1) || Math.abs(X(u) - t) > 1e-4) {
+        let lo = 0, hi = 1;
+        u = t;
+        for (let i = 0; i < 24; i++) {
+          if (X(u) < t) lo = u;
+          else hi = u;
+          u = (lo + hi) / 2;
+        }
+      }
+      return Y(u);
+    };
+  }
+  var EASE_LIFT = bezier(0.32, 0.72, 0, 1);
+  var tween = (v, dur = 700) => ({ from: v, to: v, t0: -1e9, dur });
+  var tval = (tw, now) => {
+    const p = clamp((now - tw.t0) / tw.dur, 0, 1);
+    return tw.from + (tw.to - tw.from) * (reduced ? 1 : EASE_LIFT(p));
+  };
+  var tset = (tw, to, now, delay) => {
+    if (tw.to === to) return;
+    tw.from = tval(tw, now);
+    tw.to = to;
+    tw.t0 = now + delay;
+  };
+  var tdone = (tw, now) => reduced || now >= tw.t0 + tw.dur;
+
+  // packages/hairline/src/core/stage.ts
+  var NS = "http://www.w3.org/2000/svg";
+  function mk(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    if (attrs) for (const k in attrs) e.setAttribute(k, String(attrs[k]));
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function solid(parent) {
+    const g = mk("g", {}, parent);
+    return { g, sil: mk("path", { class: "sil" }, g), cr: mk("path", { class: "nf lo" }, g) };
+  }
+  var put = (el, s) => {
+    el.sil.setAttribute("d", s.sil);
+    el.cr.setAttribute("d", s.crease);
+  };
+  var flatDot = (parent, C, r, cls) => mk("ellipse", { rx: r2(r * C.S), ry: r2(r * C.S * C.k), class: cls }, parent);
+  var place = (el, q) => {
+    el.setAttribute("cx", String(r2(q[0])));
+    el.setAttribute("cy", String(r2(q[1])));
+  };
+  var fid = 0;
+  function fade(svg, y0, y1, a0 = 0.7) {
+    const id = "hl-fd" + ++fid, defs = mk("defs", {}, svg);
+    const lg = mk("linearGradient", { id: id + "g", gradientUnits: "userSpaceOnUse", x1: 0, y1: r2(y0), x2: 0, y2: r2(y1) }, defs);
+    mk("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": a0 }, lg);
+    mk("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }, lg);
+    const m = mk("mask", { id, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 400, height: 320 }, defs);
+    mk("rect", { x: 0, y: 0, width: 400, height: 320, fill: `url(#${id}g)` }, m);
+    return `url(#${id})`;
+  }
+  function reflect(svg, parent, P, front, ring, z0, depth) {
+    const r = ghost(P, front, ring, z0, depth);
+    const gh = mk("g", { class: "ghost", mask: fade(svg, r.y0, r.y1) }, parent);
+    mk("path", { d: r.d }, gh);
+  }
+  var boards = [];
+  var byStage = /* @__PURE__ */ new Map();
+  var raf = 0;
+  var last = 0;
+  var io = null;
+  var rm = null;
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1e3));
+    last = now;
+    let any = false;
+    for (const b of boards.slice()) if (b.vis && b.awake) {
+      b.awake = !!b.tick(dt, now);
+      any = any || b.awake;
+    }
+    raf = any ? requestAnimationFrame(frame) : 0;
+  }
+  function wake(b) {
+    b.awake = true;
+    if (!raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+  }
+  var onMotion = () => {
+    setReducedMotion(!!rm?.matches);
+    boards.forEach(wake);
+  };
+  function start() {
+    if (io) return;
+    io = new IntersectionObserver((es) => {
+      for (const e of es) {
+        const b = byStage.get(e.target);
+        if (!b) continue;
+        b.vis = e.isIntersecting;
+        if (b.vis) wake(b);
+      }
+    }, { rootMargin: "80px" });
+    rm = matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(rm.matches);
+    rm.addEventListener("change", onMotion);
+  }
+  function stop() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    io?.disconnect();
+    io = null;
+    rm?.removeEventListener("change", onMotion);
+    rm = null;
+  }
+  function register(stage, tick) {
+    start();
+    const b = { stage, tick, vis: false, awake: true };
+    boards.push(b);
+    byStage.set(stage, b);
+    io.observe(stage);
+    tick(0, performance.now());
+    let gone = false;
+    return {
+      wake: () => {
+        if (!gone) wake(b);
+      },
+      unregister: () => {
+        if (gone) return;
+        gone = true;
+        boards = boards.filter((x) => x !== b);
+        if (byStage.get(stage) === b) {
+          byStage.delete(stage);
+          io?.unobserve(stage);
+        }
+        if (!boards.length) stop();
+      }
+    };
+  }
+  function pointer(stage, on) {
+    let tm = 0;
+    const pt = (e) => {
+      const r = stage.getBoundingClientRect();
+      return [(e.clientX - r.left) / r.width * 400, (e.clientY - r.top) / r.height * 320];
+    };
+    const move = (e) => {
+      clearTimeout(tm);
+      on.move(pt(e), e);
+    };
+    const down = (e) => {
+      clearTimeout(tm);
+      if (e.pointerType !== "mouse") stage.releasePointerCapture?.(e.pointerId);
+      if (on.down) on.down(pt(e), e);
+      else on.move(pt(e), e);
+    };
+    const leave = (e) => {
+      clearTimeout(tm);
+      tm = window.setTimeout(() => on.leave(e), e.pointerType === "mouse" ? 0 : 1400);
+    };
+    stage.addEventListener("pointermove", move);
+    stage.addEventListener("pointerdown", down);
+    stage.addEventListener("pointerleave", leave);
+    return () => {
+      clearTimeout(tm);
+      stage.removeEventListener("pointermove", move);
+      stage.removeEventListener("pointerdown", down);
+      stage.removeEventListener("pointerleave", leave);
+    };
+  }
+  function disposer() {
+    let fns = [];
+    return {
+      add: (fn) => {
+        fns.push(fn);
+      },
+      on: (target, type, fn, opts) => {
+        const h = fn;
+        target.addEventListener(type, h, opts);
+        fns.push(() => target.removeEventListener(type, h, opts));
+      },
+      dispose: () => {
+        const run2 = fns;
+        fns = [];
+        for (let i = run2.length - 1; i >= 0; i--) run2[i]();
+      }
+    };
+  }
+
+  // packages/hairline/src/core/styles.ts
+  var LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4" };
+  var DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d" };
+  var KEYS = ["plate", "hi", "edge", "mid", "lo"];
+  var vars = (p) => KEYS.map((k) => `--hl-${k}:var(--hairline-${k},${p[k]});`).join("");
+  var EASE = "cubic-bezier(0.5,0,0.1,1)";
+  var SVG = ":where([data-hairline]>svg)";
+  function css(lightDark) {
+    const both = Object.fromEntries(KEYS.map((k) => [k, `light-dark(${LIGHT[k]},${DARK[k]})`]));
+    return [
+      // the box, and the palette: light unless something below says otherwise
+      `:where([data-hairline]){display:block;position:relative;aspect-ratio:5/4;touch-action:pan-y;user-select:none;-webkit-user-select:none;--hl-sw:var(--hairline-stroke,0.9);${vars(LIGHT)}}`,
+      // the page's color-scheme
+      lightDark ? `:where([data-hairline]){${vars(both)}}` : "",
+      // an ancestor that says dark
+      `:where(.dark,[data-theme="dark"]) :where([data-hairline]){${vars(DARK)}}`,
+      // the figure's own theme option
+      `:where([data-hairline][data-hairline-theme="light"]){${vars(LIGHT)}}`,
+      `:where([data-hairline][data-hairline-theme="dark"]){${vars(DARK)}}`,
+      `:where([data-hairline]:focus-visible){outline:1.5px solid var(--hl-hi);outline-offset:2px}`,
+      `${SVG}{position:absolute;inset:0;width:100%;height:100%;display:block}`,
+      // Riffle's live region: read, not seen
+      `:where([data-hairline]>[data-hairline-live]){position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`,
+      // the drawing: plates are filled with the plate colour and painted back to front
+      `${SVG} :where(path,polygon,ellipse,line){fill:var(--hl-plate);stroke:var(--hl-mid);stroke-width:var(--hl-sw);vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;transition:stroke 260ms ${EASE}}`,
+      `${SVG} :where(.nf){fill:none}`,
+      `${SVG} :where(.fo){stroke:none}`,
+      `${SVG} :where(.sil){stroke:var(--hl-edge)}`,
+      `${SVG} :where(.hi){stroke:var(--hl-hi)}`,
+      `${SVG} :where(.lo){stroke:var(--hl-lo)}`,
+      `${SVG} :where(.dash){stroke-dasharray:1 3}`,
+      `${SVG} :where(.dot){stroke:none;fill:var(--hl-hi);transition:fill 260ms ${EASE}}`,
+      `${SVG} :where(.dot.m){fill:var(--hl-edge)}`,
+      `${SVG} :where(.dot.off){fill:var(--hl-lo)}`,
+      `${SVG} :where(.ghost path){fill:none;stroke:var(--hl-mid)}`
+    ].join("");
+  }
+  var done = /* @__PURE__ */ new WeakSet();
+  function inject(root) {
+    if (done.has(root)) return;
+    done.add(root);
+    const doc = root.nodeType === 9 ? root : root.ownerDocument;
+    const win = doc.defaultView;
+    const text = css(!!win?.CSS?.supports?.("color", "light-dark(#000,#fff)"));
+    if (win && "adoptedStyleSheets" in root) {
+      try {
+        const sheet = new win.CSSStyleSheet();
+        sheet.replaceSync(text);
+        root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+        return;
+      } catch {
+      }
+    }
+    const style = doc.createElement("style");
+    style.setAttribute("data-hairline-style", "");
+    style.textContent = text;
+    (root.nodeType === 9 ? doc.head ?? doc.documentElement : root).appendChild(style);
+  }
+  return __toCommonJS(kernel_exports);
+})();
+/* /hairline kernel */
+</script>
+<script id="hl-host">
+/*
+ * The host: every figure on one page. Each hairline({ ... }) call mounts its
+ * figure on the stage in the card of the same name, at the middle of its range,
+ * as the bench does with its slider at 0.5. Nothing moves until the pointer does.
+ */
+(() => {
+  addEventListener("error", (e) => {
+    document.getElementById("error").textContent = String((e.error && e.error.message) || e.message);
+  });
+  window.hairline = (figure) => {
+    const card = document.querySelector(`[data-figure="${figure.name}"]`);
+    const stage = card.querySelector(".stage"), out = card.querySelector("output");
+    HL.inject(document);
+    stage.setAttribute("data-hairline", figure.name);
+    stage.setAttribute("role", "img");
+    stage.setAttribute("aria-label", figure.means);
+    const svg = HL.mk("svg", { viewBox: "0 0 400 320", "aria-hidden": "true" }, stage);
+    let text = null;
+    const read = {
+      get textContent() { return text; },
+      set textContent(value) { text = value == null ? "" : String(value); out.textContent = text; },
+    };
+    figure.mount({ stage, svg, read }, figure.range[1]);
+    if (text === null) read.textContent = "rest";
+  };
+})();
+</script>
+<script type="module" data-figure="bloom">
+/**
+ * Bloom: a house in a garden of shrubs. The pointer is where the water falls:
+ * each shrub takes its height from its distance to that point, on its own
+ * spring, and never drops below its rest height. At rest the tallest shrub, at
+ * the end of the path, is bright; under the pointer, the shrub it is over is,
+ * or on bare lawn the shrub nearest it.
+ * The slider is the radius, in world units.
+ *
+ * The house sits in the back corner, so it is painted first and every shrub
+ * after it, nearest last.
+ */
+const {
+  Cam, clamp, facing, fillet, fit, hull, lerp, open, poly, prism, proj, rings, ringAt, rrect, run,
+  unproj, spring, stepS, mk, pointer, put, register, disposer, solid,
+} = HL;
+
+// The garden from above: one row per y cell, one character per x cell.
+// H house, : a path stone, . lawn, a digit a shrub whose rest height is that digit times four.
+const PLAN = [
+  "HHH.246",
+  "HHH.234",
+  "2:2.3.2",
+  "3:22.23",
+  "4:.232.",
+  "6:32.22",
+  "8:4.22.",
+];
+const N = 7, CELL = 18, EXT = N * CELL, PB = 5, HMAX = 50;
+const HOUSE = { x0: 3, x1: 51, y0: 3, y1: 33, wall: 20, ridge: 36, eave: 2 };
+const YM = (HOUSE.y0 + HOUSE.y1) / 2;
+const CHIMNEY = { x0: 10, x1: 16, y0: 7, y1: 13, top: 43 };
+// A shrub's outline, foot to tip: [share of its radius, share of its height].
+const PROFILE = [[1, 0], [0.9, 0.45], [0.6, 0.8], [0.3, 1]];
+
+/** How far a shrub grows from its rest height to full height, at u radii from the water: 1 there, 0 from one radius out. */
+const growth = (u) => (u < 1 ? (1 - u * u) ** 2 : 0);
+
+// A shrub's radius widens as it grows; the ring of samples at a given radius round its centre.
+const radius = (h) => clamp(4.5 + h * 0.12, 5, 8);
+const circle = (s, r) => rrect(s.cx - r, s.cy - r, s.cx + r, s.cy + r, r);
+
+const inBox = (b, x, y) => x >= b.x0 && x <= b.x1 && y >= b.y0 && y <= b.y1;
+
+/** Whether the world point is inside the house: walls, then the gable roof narrowing to its ridge, then the chimney. */
+function inHouse(x, y, z) {
+  const H = HOUSE, e = H.eave;
+  if (z <= H.wall) return inBox(H, x, y);
+  const half = (YM - H.y0 + e) * (H.ridge - z) / (H.ridge - H.wall);
+  if (z <= H.ridge && x >= H.x0 - e && x <= H.x1 + e && Math.abs(y - YM) <= half) return true;
+  return z <= CHIMNEY.top && inBox(CHIMNEY, x, y);
+}
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  const C = Cam(45, 0.5, 1.55);
+  const shrubs = [], stones = [];
+  PLAN.forEach((row, j) => [...row].forEach((ch, i) => {
+    const cx = (i + 0.5) * CELL, cy = (j + 0.5) * CELL;
+    if (ch === ":") stones.push({ cx, cy });
+    if (ch >= "1" && ch <= "9") shrubs.push({ i, j, cx, cy, h0: Number(ch) * 4 });
+  }));
+  // Fit to the tallest pose: every shrub at full height, and the chimney.
+  fit(C, [
+    [-6, -6, -PB], [EXT + 6, EXT + 6, -PB], [EXT + 6, -6, -PB], [-6, EXT + 6, -PB],
+    [CHIMNEY.x0, CHIMNEY.y0, CHIMNEY.top], ...shrubs.map((s) => [s.cx, s.cy, HMAX]),
+  ], 200, 166);
+  const P = proj(C), front = facing(C);
+  let R = value, over = null;
+
+  const g = mk("g", {}, svg);
+  const [lr, li] = rings(-6, -6, EXT + 6, EXT + 6, 9, 2.2);
+  put(solid(g), prism(P, front, lr, li, -PB, 0));
+
+  const H = HOUSE, e = H.eave;
+  const [wr, wi] = rings(H.x0, H.y0, H.x1, H.y1, 2, 1.2);
+  put(solid(g), prism(P, front, wr, wi, 0, H.wall));
+  // The door and windows, dim, on the two walls the camera sees: +y (the front) and +x (the gable end).
+  const mark = (pts) => mk("path", { class: "nf lo", d: poly(fillet(pts.map((p) => P(...p)), [1.2, 1.2, 1.2, 1.2])) }, g);
+  const onFront = (x0, x1, z0, z1) => mark([[x0, H.y1, z0], [x1, H.y1, z0], [x1, H.y1, z1], [x0, H.y1, z1]]);
+  onFront(24, 31, 1, 13);
+  onFront(8, 15, 8, 14);
+  onFront(39, 46, 8, 14);
+  mark([[H.x1, 14, 8], [H.x1, 22, 8], [H.x1, 22, 14], [H.x1, 14, 14]]);
+  // The chimney stands on the back slope, so the roof, painted after it, hides its foot.
+  const [cr, ci] = rings(CHIMNEY.x0, CHIMNEY.y0, CHIMNEY.x1, CHIMNEY.y1, 1.2, 0.8);
+  put(solid(g), prism(P, front, cr, ci, H.wall, CHIMNEY.top));
+  // The roof: the hull of the eaves and the ridge. Its crease is the near rake of the gable end.
+  const eaves = rrect(H.x0 - e, H.y0 - e, H.x1 + e, H.y1 + e, 1.5);
+  const ridge = rrect(H.x0 - e, YM - 1.2, H.x1 + e, YM + 1.2, 1.2);
+  put(solid(g), {
+    sil: poly(hull(ringAt(P, eaves, H.wall).concat(ringAt(P, ridge, H.ridge)))),
+    crease: open([P(H.x1 + e - 0.6, YM + 1, H.ridge - 0.4), P(H.x1 + e - 0.6, H.y1 + e - 0.6, H.wall + 0.3)]),
+  });
+
+  // The garden, back to front.
+  const parts = [...shrubs, ...stones].sort((a, b) => a.cx + a.cy - (b.cx + b.cy));
+  for (const s of parts) {
+    s.el = solid(g);
+    if (!s.h0) {
+      const [sr, si] = rings(s.cx - 5, s.cy - 3.5, s.cx + 5, s.cy + 3.5, 2.5, 1);
+      put(s.el, prism(P, front, sr, si, 0, 1.2));
+      continue;
+    }
+    s.r = radius(s.h0);
+    s.sp = spring(s.h0, { eps: 0.04 });
+    s.drawn = NaN;
+  }
+  const peak = shrubs.reduce((a, b) => (b.h0 > a.h0 ? b : a));
+
+  // A shrub whose spring hasn't moved keeps its paths.
+  function drawShrub(s) {
+    const h = Math.max(1, s.sp.x);
+    if (h === s.drawn) return;
+    s.drawn = h;
+    const r = radius(h), pts = PROFILE.flatMap(([k, f]) => ringAt(P, circle(s, k * r), h * f));
+    const inner = circle(s, PROFILE[2][0] * r - 0.8);
+    put(s.el, { sil: poly(hull(pts)), crease: open(ringAt(P, run(inner, front), h * PROFILE[2][1])) });
+  }
+
+  const B = register(stage, (dt) => {
+    let moving = false;
+    for (const s of shrubs) { if (stepS(s.sp, dt)) moving = true; drawShrub(s); }
+    return moving;
+  });
+  bag.add(B.unregister);
+
+  // What the pointer is on, tested against the rest pose (rule 01): walk the ray
+  // under it down from above the garden. The first thing it meets is in front.
+  // The house takes no water; off the lawn is rest.
+  function pick(sx, sy) {
+    const a = unproj(C, sx, sy, 0), b = unproj(C, sx, sy, HMAX);
+    for (let z = HMAX; z >= 0; z -= 0.5) {
+      const x = lerp(a[0], b[0], z / HMAX), y = lerp(a[1], b[1], z / HMAX);
+      if (inHouse(x, y, z)) return null;
+      const s = shrubs.find((s) => z <= s.h0 && Math.hypot(x - s.cx, y - s.cy) <= s.r);
+      if (s) return { s, at: [x, y] };
+    }
+    if (a[0] < -6 || a[1] < -6 || a[0] > EXT + 6 || a[1] > EXT + 6) return null;
+    const dist = (s) => Math.hypot(a[0] - s.cx, a[1] - s.cy);
+    return { s: shrubs.reduce((m, s) => (dist(s) < dist(m) ? s : m)), at: a };
+  }
+
+  function retarget() {
+    for (const s of shrubs) {
+      const d = over ? Math.hypot(s.cx - over.at[0], s.cy - over.at[1]) : Infinity;
+      s.sp.t = s.h0 + (HMAX - s.h0) * growth(d / R);
+      s.el.sil.classList.toggle("hi", s === (over ? over.s : peak));
+    }
+    read.textContent = over ? `shrub ${over.s.i}·${over.s.j}` : "rest";
+    B.wake();
+  }
+
+  bag.add(pointer(stage, {
+    move: (p) => { over = pick(p[0], p[1]); retarget(); },
+    leave: () => { over = null; retarget(); },
+  }));
+  bag.add(() => svg.replaceChildren());
+  retarget();
+
+  return {
+    set: (v) => { R = v; if (over) retarget(); },
+    destroy: bag.dispose,
+  };
+}
+
+hairline({
+  name: "bloom",
+  means: "Shrubs round a house grow where the pointer waters the garden, less the farther they stand from it.",
+  rules: [1, 3, 5, 9],
+  range: [28, 46, 72],
+  mount,
+});
+</script>
+<script type="module" data-figure="flip">
+/**
+ * Flip: a clamshell phone on the desk, its lid on a barrel hinge along the
+ * base's far edge. The lid's free edge follows the pointer's x, so the hand
+ * swings it from shut to open, on a spring. At rest it stands open a little
+ * past upright and the hinge is bright; while the pointer holds the lid, the
+ * lid is. The slider is the travel: how far the lid opens at the far end of
+ * the scrub, in degrees.
+ *
+ * The lid and the barrel do not stand straight up, so each is drawn in its own
+ * axes: the hull of its two end rings, and a crease on the end that faces the
+ * viewer. Once the lid's foot turns away from the viewer, the lid goes behind
+ * the barrel, and the barrel behind the base.
+ */
+const {
+  Cam, circ, clamp, facing, fit, hull, open, poly, prism, proj, put, rad, rings, rrect, run, solid,
+  spring, stepS, disposer, mk, pointer, register,
+} = HL;
+
+const W = 44, L = 88, HB = 8, T = 5, R = 6.5, RC = 7, B = 1.4, REST = 110, STOP = 175;
+// The direction toward the viewer at Cam(45, 0.5), whose elevation has sine 0.5.
+const VIEW = [Math.sqrt(0.375), Math.sqrt(0.375), 0.5];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+/** The world point o + u·U + v·V + w·A, for axes [o, U, V, A]. */
+const at = ([o, U, V, A], u, v, w) => [0, 1, 2].map((i) => o[i] + u * U[i] + v * V[i] + w * A[i]);
+
+/** The lid's axes at th degrees open: from the hinge axis, u across, v out to the free edge, w out through its back. */
+function lidAxes(th) {
+  const c = Math.cos(rad(th)), s = Math.sin(rad(th));
+  return [[0, -R, HB], [1, 0, 0], [0, c, s], [0, -s, c]];
+}
+
+/** A solid in its own axes, from w 0 to len: the hull of its two end rings, and its crease on the end that faces the viewer. */
+function framed(P, ax, ring, inner, len) {
+  const [, U, V, A] = ax, end = dot(A, VIEW) > 0 ? len : 0;
+  const side = (q) => q.nu * dot(U, VIEW) + q.nv * dot(V, VIEW) > 0;
+  const on = (q, w) => P(...at(ax, q.u, q.v, w));
+  return {
+    sil: poly(hull(ring.map((q) => on(q, 0)).concat(ring.map((q) => on(q, len))))),
+    crease: open(run(inner, side).map((q) => on(q, end))),
+    end,
+  };
+}
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  const C = Cam(45, 0.5, 1.7);
+  // Fitted to the base, the barrel, and the lid's free edge over its whole swing.
+  const pts = [[0, L, 0], [W, L, 0], [W, -2 * R, HB + R], [0, -2 * R, HB + R]];
+  for (let th = 0; th <= STOP; th += 5) for (const u of [0, W]) for (const w of [0, T]) pts.push(at(lidAxes(th), u, R + L, w));
+  fit(C, pts, 200, 166);
+  const P = proj(C), front = facing(C);
+
+  const g = mk("g", {}, svg);
+  // The barrel: a round bar behind the base's far edge, the lid's foot riding on it.
+  const barrel = solid(g);
+  put(barrel, framed(P, [[1.5, -R, HB], [0, 1, 0], [0, 0, 1], [1, 0, 0]], circ(R), circ(R - 0.9), W - 3));
+  // The base, with a round navigation key and a 3 × 4 keypad on its top.
+  const base = solid(g);
+  const [br, bi] = rings(0, 0, W, L, RC, B);
+  put(base, prism(P, front, br, bi, 0, HB));
+  const keys = [rrect(W / 2 - 6, 13, W / 2 + 6, 25, 6, 6)];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) keys.push(rrect(5 + c * 12.5, 33 + r * 11, 14 + c * 12.5, 40 + r * 11, 2, 3));
+  mk("path", { class: "nf lo", d: keys.map((k) => poly(k.map((q) => P(q.u, q.v, HB)))).join("") }, base.g);
+  // The lid, with a screen and an earpiece slot on the face that shuts onto the keypad.
+  const lid = solid(g);
+  const [lr, li] = rings(0, R, W, R + L, RC, B);
+  const SCREEN = rrect(6, R + 30, W - 6, R + 74, 3, 4), EAR = rrect(W / 2 - 6, R + L - 9.5, W / 2 + 6, R + L - 7, 1.2, 3);
+  const screen = mk("path", { class: "nf" }, lid.g), ear = mk("path", { class: "nf lo" }, lid.g);
+  let ahead = true;
+
+  function drawLid(th) {
+    const ax = lidAxes(th), f = framed(P, ax, lr, li, T);
+    put(lid, f);
+    // The screen's face shows once the lid's back turns away from the viewer.
+    const face = (ring) => (f.end === 0 ? poly(ring.map((q) => P(...at(ax, q.u, q.v, 0)))) : "");
+    screen.setAttribute("d", face(SCREEN));
+    ear.setAttribute("d", face(EAR));
+    const foot = dot(ax[2], VIEW) > 0;
+    if (foot !== ahead) {
+      ahead = foot;
+      if (foot) g.append(lid.g); else g.prepend(lid.g);
+    }
+  }
+
+  const sp = spring(REST);
+  let drawn = NaN;
+  const Bk = register(stage, (dt) => {
+    const moving = stepS(sp, dt), th = clamp(sp.x, 0, STOP);
+    if (th !== drawn) { drawn = th; drawLid(th); }
+    return moving;
+  });
+  bag.add(Bk.unregister);
+
+  // Screen x of the hinge axis, and of the free edge when shut: the free edge's x is linear in cos(angle).
+  const hx = P(W / 2, -R, 0)[0], ex = P(W / 2, L, 0)[0];
+  let travel = value, px = null;
+  function aim() {
+    const held = px !== null;
+    const th = held ? (Math.acos(clamp((px - hx) / (ex - hx), Math.cos(rad(travel)), 1)) * 180) / Math.PI : REST;
+    sp.t = th;
+    const shown = Math.round(th / 5) * 5;
+    read.textContent = !held ? "rest" : shown === 0 ? "shut" : `open ${shown}°`;
+    lid.sil.classList.toggle("hi", held);
+    barrel.sil.classList.toggle("hi", !held);
+    Bk.wake();
+  }
+  aim();
+
+  bag.add(pointer(stage, {
+    move: (p) => { px = p[0]; aim(); },
+    leave: () => { px = null; aim(); },
+  }));
+  bag.add(() => svg.replaceChildren());
+
+  return {
+    set: (v) => { travel = v; aim(); },
+    destroy: bag.dispose,
+  };
+}
+
+hairline({
+  name: "flip",
+  means: "A clamshell phone: its lid swings open and shut on its hinge as the pointer moves across.",
+  rules: [3, 6, 8, 9],
+  range: [130, 155, 175],
+  mount,
+});
+</script>
+<script type="module" data-figure="snap">
+/** Snap: a flip phone, partly open at rest, unfolding when the pointer enters.
+ * The screen, earpiece, hinge and twelve keys carry its identity without labels.
+ * A fixed hit envelope covers both poses; the slider sets the opening angle.
+ */
+const {
+  Cam, clamp, facing, fit, hull, mk, open, pointer, poly, prism, proj,
+  put, rad, rings, ringAt, run, solid, tdone, tset, tval, tween, unproj,
+  disposer, register,
+} = HL;
+
+const REST = 75, WIDTH = 64, LENGTH = 92, HINGE = 11;
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  let reach = value, active = false, hovered = false, selected = -1, drawn = null;
+  const readNode = stage.parentElement.querySelector("#read");
+  stage.setAttribute("role", "group");
+  svg.removeAttribute("aria-hidden");
+  readNode.setAttribute("aria-live", "polite");
+  bag.add(() => {
+    stage.setAttribute("role", "img"); svg.setAttribute("aria-hidden", "true");
+    readNode.removeAttribute("aria-live");
+  });
+  const angle = tween(REST);
+  const C = Cam(45, 0.5, 1.9);
+  const bodyRings = rings(-WIDTH / 2, 0, WIDTH / 2, LENGTH, 8, 1.6);
+  const lidRings = rings(-WIDTH / 2, 0, WIDTH / 2, 90, 8, 1.6);
+
+  function world(u, v, thickness, degrees) {
+    const a = rad(degrees), c = Math.cos(a), s = Math.sin(a);
+    return [u, v * c - thickness * s, HINGE + v * s + thickness * c];
+  }
+
+  const bounds = [];
+  for (const degrees of [REST, 90, 125, 145, 165]) {
+    for (const q of lidRings[0]) {
+      bounds.push(world(q.u, q.v, 0, degrees), world(q.u, q.v, 5, degrees));
+    }
+  }
+  for (const q of bodyRings[0]) bounds.push([q.u, q.v, 0], [q.u, q.v, 10]);
+  fit(C, bounds, 200, 166);
+  const P = proj(C), front = facing(C);
+  const root = mk("g", {}, svg);
+
+  const body = solid(root);
+  put(body, prism(P, front, ...bodyRings, 0, 8));
+
+  // Real controls only: a navigation key, two soft keys and a twelve-key pad.
+  const controls = [[-23, 17, -14, 23, 2, "left"], [-6, 14, 6, 26, 3, "menu"], [14, 17, 23, 23, 2, "right"]];
+  const labels = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"];
+  for (let row = 0; row < 4; row++) {
+    for (let col = 0; col < 3; col++) {
+      const x = (col - 1) * 17, y = 36 + row * 12;
+      controls.push([x - 6.5, y, x + 6.5, y + 8, 2.5, "key " + labels[row * 3 + col]]);
+    }
+  }
+  const keys = controls.map(([x0, y0, x1, y1, radius, label], index) => {
+    const shape = solid(root), footprint = rings(x0, y0, x1, y1, radius, 0.65);
+    shape.g.setAttribute("role", "button");
+    shape.g.setAttribute("tabindex", "0");
+    shape.g.setAttribute("aria-label", label);
+    shape.g.setAttribute("aria-pressed", "false");
+    const on = (type, handler) => {
+      shape.g.addEventListener(type, handler);
+      bag.add(() => shape.g.removeEventListener(type, handler));
+    };
+    on("focus", () => setActive(true));
+    on("blur", () => { if (!hovered) setActive(false); });
+    on("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      if (!event.repeat) { setActive(true); pressKey(index); }
+    });
+    return { shape, footprint, x0, y0, x1, y1, label, depth: tween(9.5), drawn: null };
+  });
+
+  const hinge = solid(root);
+  put(hinge, prism(P, front, ...rings(-29, -3, 29, 5, 3.5, 1), 6, 13));
+  hinge.sil.classList.add("hi");
+  const lid = solid(root);
+  const screen = mk("path", { class: "nf" }, lid.g);
+  const screenInset = mk("path", { class: "nf lo" }, lid.g);
+  const speaker = mk("path", { class: "nf lo" }, lid.g);
+  const screenRing = rings(-24, 20, 24, 72, 4, 1.5);
+  const speakerRing = rings(-10, 79, 10, 82, 1.5, 0.5)[0];
+
+  function draw(degrees) {
+    if (degrees === drawn) return;
+    drawn = degrees;
+    const a = rad(degrees), c = Math.cos(a), s = Math.sin(a);
+    const Q = (u, v, thickness) => P(...world(u, v, thickness, degrees));
+    const lidFront = (q) => q.nu * Math.SQRT1_2 + q.nv * (c * Math.SQRT1_2 + s / Math.sqrt(3)) > 0;
+    // The inner face faces the viewer; the shell thickness lies behind it.
+    put(lid, {
+      sil: poly(hull(ringAt(Q, lidRings[0], 0).concat(ringAt(Q, lidRings[0], 5)))),
+      crease: open(ringAt(Q, run(lidRings[1], lidFront), 0)),
+    });
+    screen.setAttribute("d", poly(ringAt(Q, screenRing[0], -0.05)));
+    screenInset.setAttribute("d", poly(ringAt(Q, screenRing[1], -0.05)));
+    speaker.setAttribute("d", poly(ringAt(Q, speakerRing, -0.05)));
+  }
+
+  // Hit the static envelope, not the moving shell or the SVG's bounds.
+  const hitRing = hull(bounds.map((q) => P(...q)));
+  function hit([x, y]) {
+    let inside = false;
+    for (let i = 0, j = hitRing.length - 1; i < hitRing.length; j = i++) {
+      const a = hitRing[i], b = hitRing[j];
+      if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) inside = !inside;
+    }
+    return inside;
+  }
+
+  const loop = register(stage, (_dt, now) => {
+    draw(tval(angle, now));
+    let moving = !tdone(angle, now);
+    for (const key of keys) {
+      const height = tval(key.depth, now);
+      if (height !== key.drawn) {
+        put(key.shape, prism(P, front, ...key.footprint, 8, height));
+        key.drawn = height;
+      }
+      if (!tdone(key.depth, now)) moving = true;
+    }
+    return moving;
+  });
+  bag.add(loop.unregister);
+
+  function setActive(next) {
+    if (next === active) return;
+    active = next;
+    tset(angle, active ? reach : REST, performance.now(), 0);
+    if (!active) pressKey(-1);
+    updateAccent();
+    loop.wake();
+  }
+
+  function updateAccent() {
+    hinge.sil.classList.toggle("hi", !active);
+    lid.sil.classList.toggle("hi", active && selected < 0);
+    keys.forEach((key, index) => key.shape.sil.classList.toggle("hi", index === selected));
+    read.textContent = selected >= 0 ? keys[selected].label : active ? "open" : "rest";
+  }
+
+  function pressKey(index) {
+    selected = index;
+    const now = performance.now();
+    keys.forEach((key, i) => {
+      tset(key.depth, i === index ? 8.3 : 9.5, now, 0);
+      key.shape.g.setAttribute("aria-pressed", String(i === index));
+    });
+    updateAccent();
+    loop.wake();
+  }
+
+  bag.add(pointer(stage, {
+    move(point) { hovered = hit(point); setActive(hovered); },
+    down(point) {
+      const [x, y] = unproj(C, ...point, 9.5);
+      const index = keys.findIndex((key) => x >= key.x0 && x <= key.x1 && y >= key.y0 && y <= key.y1);
+      if (index >= 0) { setActive(true); pressKey(index); }
+    },
+    leave() { hovered = false; setActive(false); },
+  }));
+  bag.add(() => svg.replaceChildren());
+  read.textContent = "rest";
+  draw(REST);
+
+  return {
+    set(v) {
+      reach = clamp(v, 125, 165);
+      if (active) {
+        tset(angle, reach, performance.now(), 0);
+        loop.wake();
+      }
+    },
+    destroy: bag.dispose,
+  };
+}
+
+hairline({
+  name: "snap",
+  means: "Hover to open the flip phone. Click a button to press it, or focus it and use Enter or Space. Leave to fold back.",
+  rules: [1, 3, 5, 8, 9, 10],
+  range: [125, 145, 165],
+  mount,
+});
+</script>
+<script type="module" data-figure="storeys">
+/**
+ * Storeys: two windowed floors, a front door and step, and a pitched roof.
+ * Pointer height scrubs the separation; fixed rest silhouettes pick the floor.
+ * One spring opens the stack, with twice the travel at the roof.
+ */
+const {
+  Cam, clamp, facing, fillet, fit, hull, mk, open, pointer, poly, prism, proj,
+  put, register, ringAt, rings, rrect, seg, solid, spring, stepS, disposer,
+} = HL;
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  let reach = value, over = null, active = -1;
+  const gap = spring(0);
+  const C = Cam(45, 0.5, 1.82);
+  const roofSection = fillet(
+    [[-45, 0], [45, 0], [45, 3], [0, 24], [-45, 3]],
+    [1.5, 1.5, 1.5, 2, 1.5],
+  );
+  const roofPoints = (z) => [-40, 40].flatMap((y) => roofSection.map(([x, h]) => [x, y, z + h]));
+  fit(C, [
+    [-44, -39, 0], [44, -39, 0], [-44, 39, 0], [44, 39, 0],
+    [-13, 47, 3], [8, 47, 3], ...roofPoints(64 + 36),
+    [12, -16, 132], [22, -6, 132],
+  ], 200, 166);
+  const P = proj(C), front = facing(C);
+  const g = mk("g", {}, svg);
+  const base = rings(-44, -39, 44, 39, 4, 1.5);
+  put(solid(g), prism(P, front, ...base, 0, 3));
+
+  const floors = [
+    { z: 3, h: 26, name: "ground" },
+    { z: 33, h: 25, name: "upstairs" },
+  ].map((floor) => {
+    const group = mk("g", {}, g);
+    return { ...floor, group, body: solid(group), marks: mk("path", { class: "nf" }, group), detail: mk("path", { class: "nf lo" }, group) };
+  });
+  const step = solid(floors[0].group);
+  put(step, prism(P, front, ...rings(-13, 34, 8, 47, 2, 0.8), 3, 5));
+  const roof = solid(g);
+  const chimney = solid(g), chimneyCap = solid(g);
+  const bodyRings = rings(-39, -34, 39, 34, 2.5, 1.2);
+
+  function windowPaths(map, u, z) {
+    return {
+      frame: poly(rrect(u, z, u + 14, z + 13, 1.3, 5).map((q) => map(q.u, q.v))),
+      panes: seg(map(u + 7, z + 1.5), map(u + 7, z + 11.5))
+        + seg(map(u + 1.5, z + 5), map(u + 12.5, z + 5)),
+    };
+  }
+
+  function drawFloor(floor, lift) {
+    const z = floor.z + lift;
+    put(floor.body, prism(P, front, ...bodyRings, z, z + floor.h));
+    const facade = (x, h) => P(x, 34, h), side = (y, h) => P(39, y, h);
+    const windows = floor.name === "ground"
+      ? [windowPaths(facade, 13, z + 8)]
+      : [windowPaths(facade, -28, z + 7), windowPaths(facade, 9, z + 7)];
+    windows.push(windowPaths(side, -24, z + 7), windowPaths(side, 8, z + 7));
+    let frame = windows.map((w) => w.frame).join("");
+    let detail = windows.map((w) => w.panes).join("");
+    if (floor.name === "ground") {
+      frame += poly(rrect(-10, z + 2, 4, z + 22, 1.4, 5).map((q) => facade(q.u, q.v)));
+      detail += seg(facade(0.5, z + 11), facade(1.7, z + 11));
+    }
+    floor.marks.setAttribute("d", frame);
+    floor.detail.setAttribute("d", detail);
+  }
+
+  function drawRoof(lift) {
+    const z = 64 + lift;
+    const outline = hull(roofPoints(z).map((p) => P(...p)));
+    const crease = open(roofSection.filter((p) => p[1] > 1.7).map(([x, h]) => P(x * 0.95, 39, z + h - 1)));
+    put(roof, {
+      sil: poly(fillet(outline, outline.map(() => 1.3))),
+      crease: crease + seg(P(0, -38, z + 23), P(0, 38, z + 23)),
+    });
+    put(chimney, prism(P, front, ...rings(12, -16, 22, -6, 1.2, 0.7), z + 15, z + 30));
+    put(chimneyCap, prism(P, front, ...rings(10.5, -17.5, 23.5, -4.5, 1.5, 0.7), z + 30, z + 32));
+  }
+
+  // All picking uses the closed house, not the moving stack.
+  const restBounds = hull([
+    ...ringAt(P, bodyRings[0], 3), ...ringAt(P, bodyRings[0], 58),
+    ...roofPoints(64).map((p) => P(...p)),
+  ]);
+  const bottom = P(0, 34, 3)[1], top = P(0, 0, 88)[1];
+  const levels = [P(0, 18, 17)[1], P(0, 18, 46)[1], P(0, 0, 78)[1]];
+
+  function inside([x, y]) {
+    let positive = false, negative = false;
+    restBounds.forEach((a, i) => {
+      const b = restBounds[(i + 1) % restBounds.length];
+      const cross = (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]);
+      if (cross > 0) positive = true;
+      if (cross < 0) negative = true;
+    });
+    return !(positive && negative);
+  }
+
+  function retarget() {
+    gap.t = over ? clamp((bottom - over[1]) / (bottom - top), 0, 1) * reach : 0;
+    const next = over ? levels.reduce((best, y, i) => Math.abs(y - over[1]) < Math.abs(levels[best] - over[1]) ? i : best, 0) : -1;
+    if (next !== active) {
+      active = next;
+      floors.forEach((floor, i) => floor.body.sil.classList.toggle("hi", active === i));
+      roof.sil.classList.toggle("hi", active === 2 || active === -1);
+    }
+    read.textContent = active < 0 ? "rest" : active === 2 ? "roof" : floors[active].name;
+    B.wake();
+  }
+
+  let drawn = NaN;
+  const B = register(stage, (dt) => {
+    const moving = stepS(gap, dt);
+    const lift = clamp(gap.x, 0, 18);
+    if (lift !== drawn) {
+      if (Number.isNaN(drawn)) drawFloor(floors[0], 0);
+      drawn = lift;
+      drawFloor(floors[1], lift);
+      drawRoof(lift * 2);
+    }
+    return moving;
+  });
+  bag.add(B.unregister);
+  bag.add(pointer(stage, {
+    move: (p) => { over = inside(p) ? p : null; retarget(); },
+    leave: () => { over = null; retarget(); },
+  }));
+  bag.add(() => svg.replaceChildren());
+  roof.sil.classList.add("hi");
+  read.textContent = "rest";
+  B.wake();
+
+  return {
+    set: (v) => { reach = v; retarget(); },
+    destroy: bag.dispose,
+  };
+}
+
+hairline({
+  name: "storeys",
+  means: "A two-storey house opens into layers as the pointer moves upward, then settles back under its gabled roof.",
+  rules: [1, 3, 5, 8, 9],
+  range: [7, 12, 18],
+  mount,
+});
+</script>
+<script type="module" data-figure="swings">
+/**
+ * Swings: a swing set over a sand bed, a kid on each of its four seats. The
+ * swing under the pointer is pushed high, toward the viewer; its neighbours
+ * swing after it, less the farther they are, staggered outwards on the 700ms
+ * lift curve. At rest each swing is caught at a different point of its arc,
+ * and the highest is bright. The slider is the stagger, in ms.
+ *
+ * Wherever two parts cross on screen, the one with the larger x is nearer,
+ * whatever the seats' angles, so the swings go in by x. Within a swing, the
+ * seat moves from behind the kid to in front once its underside shows. The
+ * hit test reads each chain at its rest angle, which never moves.
+ */
+const {
+  Cam, clamp, facing, fit, hull, poly, prism, proj, put, rad, rings, rrect, seg, solid, unproj,
+  tdone, tset, tval, tween, disposer, mk, pointer, register,
+} = HL;
+
+const S = 1.65, N = 4, G = 34, HB = 72, BR = 2, TOP = HB - BR, L = 52;
+const SW = 8, SD = 3.5, T = 1.4, CW = 6.5, SEAT = rrect(-SW, -SD, SW, SD, 2, 4);
+const XA = -22, XB = (N - 1) * G + 22, SP = 32, LR = 1.8, PB = 5;
+const BX0 = -32, BY0 = -42, BX1 = XB + 10, BY1 = 52;
+// A kid, in the seat's own frame (u across, v forward, w down the chains), as [from, to, radius]:
+// a big head, hands up on the chains, legs kicked out, and on every other kid a ponytail.
+const KID = {
+  tail: [[0, -3.5, -17.5], [0, -8.5, -15], 1.5],
+  armL: [[-2.6, 0, -7.5], [-CW, 0, -11.5], 1.2], armR: [[2.6, 0, -7.5], [CW, 0, -11.5], 1.2],
+  body: [[0, -0.5, -3.5], [0, -0.5, -8], 3.4], head: [[0, -0.5, -14.5], [0, -0.5, -14.5], 4.4],
+  legL: [[-1.8, 0.5, -1.6], [-2, 11, 2.5], 1.5], legR: [[1.8, 0.5, -1.6], [2, 11, 2.5], 1.5],
+};
+// Back to front, seen from above the seat and from below it.
+const UP = ["seat", "tail", "armL", "body", "head", "armR", "legL", "legR"];
+const DOWN = ["tail", "armL", "head", "body", "armR", "legL", "legR", "seat"];
+const REST = [28, 2, 14, 8], MARK = 0, PUSH = 54, FALL = [1, 0.45, 0.2, 0.08], REACH = 36;
+
+/** A round bar between two points, through projection Q: the camera is orthographic, so each rounded end shows as a circle of radius r × S. */
+function bar(Q, a, b, r) {
+  const pts = [];
+  for (const [x, y] of [Q(...a), Q(...b)]) for (let k = 0; k < 24; k++) {
+    const t = (k / 24) * 2 * Math.PI;
+    pts.push([x + Math.cos(t) * r * S, y + Math.sin(t) * r * S]);
+  }
+  return poly(hull(pts));
+}
+
+/** The distance from screen point p to the segment from a to b. */
+function toSeg([px, py], [ax, ay], [bx, by]) {
+  const dx = bx - ax, dy = by - ay;
+  const t = clamp(((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy), 0, 1);
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+}
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  let stag = value;
+
+  // Every pose stays over the bed, so fitting the bed and the beam fits them all.
+  const C = Cam(45, 0.5, S);
+  fit(C, [[BX0, BY0, -PB], [BX1, BY1, -PB], [BX1, BY0, -PB], [BX0, BY1, -PB], [XA - 6, 0, HB + BR], [XB + 6, 0, HB + BR]], 200, 166);
+  const P = proj(C), front = facing(C);
+  // Up a ray through the screen is toward the camera: the face of a seat that leans that way is the one seen.
+  const u0 = unproj(C, 200, 166, 0), u1 = unproj(C, 200, 166, 1), toCamY = u1[1] - u0[1];
+
+  /** The seat of the swing at x, hanging th degrees toward the viewer: (u, v) across its top, w down the chains. */
+  const seatAt = (x, th) => {
+    const s = Math.sin(rad(th)), c = Math.cos(rad(th)), y = L * s, z = TOP - L * c;
+    return (u, v, w) => P(x + u, y + v * c + w * s, z + v * s - w * c);
+  };
+
+  const g = mk("g", {}, svg);
+  const [br, bi] = rings(BX0, BY0, BX1, BY1, 10, 2);
+  put(solid(g), prism(P, front, br, bi, -PB, 0));
+  const leg = (x, y) => mk("path", { d: bar(P, [x, y, LR], [x, 0, HB], LR), class: "sil" }, g);
+  leg(XA, -SP); leg(XB, -SP);
+  mk("path", { d: bar(P, [XA - 6, 0, HB], [XB + 6, 0, HB], BR), class: "sil" }, g);
+  leg(XA, SP);
+  const swings = [];
+  for (let i = 0; i < N; i++) {
+    const lit = i === MARK ? " hi" : "";
+    const left = mk("path", { class: "nf" + lit }, g), stack = mk("g", {}, g), seat = mk("g", {}, stack);
+    const back = mk("path", { class: "lo" }, seat), face = mk("path", { class: "sil" + lit }, seat);
+    const kid = {};
+    for (const k in KID) if (k !== "tail" || i % 2 === 0) kid[k] = mk("path", { class: "sil" }, stack);
+    swings.push({ x: i * G, a: tween(REST[i]), drawn: NaN, up: null, left, stack, back, face, kid: { seat, ...kid }, right: mk("path", { class: "nf" + lit }, g) });
+  }
+  leg(XB, SP);
+
+  function draw(sw, th) {
+    const at = seatAt(sw.x, th);
+    const top = poly(SEAT.map((q) => at(q.u, q.v, 0))), under = poly(SEAT.map((q) => at(q.u, q.v, T)));
+    const up = Math.cos(rad(th)) - Math.sin(rad(th)) * toCamY > 0;
+    sw.left.setAttribute("d", seg(P(sw.x - CW, 0, TOP), at(-CW, 0, 0)));
+    sw.right.setAttribute("d", seg(P(sw.x + CW, 0, TOP), at(CW, 0, 0)));
+    sw.back.setAttribute("d", up ? under : top);
+    sw.face.setAttribute("d", up ? top : under);
+    for (const k in KID) if (sw.kid[k]) sw.kid[k].setAttribute("d", bar(at, ...KID[k]));
+    // Seen from above, the kid sits on the seat; seen from below, the seat hides where the kid sits.
+    if (up !== sw.up) {
+      sw.up = up;
+      for (const k of up ? UP : DOWN) if (sw.kid[k]) sw.stack.append(sw.kid[k]);
+    }
+  }
+
+  // hit: each chain at its REST angle, from the beam to the seat. It never moves, and nothing draws it.
+  const lines = swings.map((sw, i) => [P(sw.x, 0, TOP), seatAt(sw.x, REST[i])(0, 0, 0)]);
+  function hit(p) {
+    let best = -1, near = REACH;
+    lines.forEach(([a, b], i) => { const d = toSeg(p, a, b); if (d < near) { near = d; best = i; } });
+    return best;
+  }
+
+  const B = register(stage, (_dt, now) => {
+    let moving = false;
+    for (const sw of swings) {
+      const th = tval(sw.a, now);
+      if (th !== sw.drawn) { sw.drawn = th; draw(sw, th); }
+      if (!tdone(sw.a, now)) moving = true;
+    }
+    return moving;
+  });
+  bag.add(B.unregister);
+
+  let act = -1;
+  /** Pushes swing a (-1 lets them all back to rest). The stagger spreads out from the one pushed, or the one let go. */
+  function setActive(a) {
+    if (a === act) return;
+    const now = performance.now(), from = a >= 0 ? a : act, lit = a >= 0 ? a : MARK;
+    act = a;
+    swings.forEach((sw, i) => {
+      tset(sw.a, a < 0 ? REST[i] : PUSH * FALL[Math.abs(i - a)], now, Math.abs(i - from) * stag);
+      for (const el of [sw.left, sw.right, sw.face]) el.classList.toggle("hi", i === lit);
+    });
+    read.textContent = a < 0 ? "rest" : `swing ${a + 1}`;
+    B.wake();
+  }
+
+  bag.add(pointer(stage, { move: (p) => setActive(hit(p)), leave: () => setActive(-1) }));
+  bag.add(() => svg.replaceChildren());
+
+  return {
+    set: (v) => { stag = v; },
+    destroy: bag.dispose,
+  };
+}
+
+hairline({
+  name: "swings",
+  means: "Kids on a swing set: the swing under the pointer is pushed high, and its neighbours swing after it, less and later.",
+  rules: [1, 2, 5, 8],
+  range: [0, 40, 90],
+  mount,
+});
+</script>
+<script type="module" data-figure="two-swings">
+/** Two kids on swings. Static rest-pose picking, staggered 700ms tweens, and the fixed Hairline palette. */
+const {
+  Cam, clamp, facing, fillet, fit, hull, place, poly, prism, proj, put, rad, rings, rrect, seg, solid, unproj,
+  tdone, tset, tval, tween, disposer, mk, pointer, register,
+} = HL;
+
+const GAP = 52, TOP = 88, LENGTH = 62, CHAIN = 9, THICKNESS = 1.6;
+const REST = [-9, 21], MARK = 1;
+const SEAT = rrect(-12, -5, 12, 5, 3, 6);
+// Broad cheeks, compact clothing, and short limbs, in the seat's local frame.
+const SHIRT = fillet([[-4, -13], [4, -13], [5.5, -10], [5, -1], [-5, -1], [-5.5, -10]], [2, 2, 2, 2, 2, 2], 6);
+const HEAD = [];
+for (let j = 0; j <= 20; j++) for (let k = 0; k < 48; k++) {
+  const latitude = -Math.PI / 2 + j * Math.PI / 20, longitude = k * Math.PI / 24;
+  const round = Math.cos(latitude), chin = 1 - 0.12 * Math.max(0, Math.sin(latitude));
+  HEAD.push([7 * round * Math.cos(longitude) * chin, 1 + 5.5 * round * Math.sin(longitude), -20.5 + 6.8 * Math.sin(latitude)]);
+}
+
+function distanceToSegment([x, y], [ax, ay], [bx, by]) {
+  const dx = bx - ax, dy = by - ay;
+  const t = clamp(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy), 0, 1);
+  return Math.hypot(x - ax - t * dx, y - ay - t * dy);
+}
+
+function mount({ stage, svg, read }, value) {
+  const bag = disposer();
+  let push = value, active = -1;
+  const C = Cam(45, 0.5, 1.85);
+  fit(C, [[-30, -38, -3], [82, -38, -3], [-30, 52, -3], [82, 52, -3], [-25, 0, 93], [77, 0, 93]], 200, 166);
+  const P = proj(C), front = facing(C);
+  const origin = P(0, 0, 0), unit = P(1, -1, 0);
+  const scale = Math.hypot(unit[0] - origin[0], unit[1] - origin[1]) / Math.sqrt(2);
+  const ray0 = unproj(C, 200, 166, 0), ray1 = unproj(C, 200, 166, 1);
+  const cameraY = ray1[1] - ray0[1];
+
+  // A round tube has no vertical corner or extra box edges.
+  function tube(project, a, b, radius) {
+    const points = [];
+    for (const end of [a, b]) {
+      const [x, y] = project(...end);
+      for (let k = 0; k < 32; k++) {
+        const angle = k * Math.PI / 16;
+        points.push([x + radius * scale * Math.cos(angle), y + radius * scale * Math.sin(angle)]);
+      }
+    }
+    return poly(hull(points));
+  }
+
+  // One rounded outline at a bent knee, rather than two overlapping capsules.
+  function limb(project, points, radius) {
+    if (points.length === 2) return tube(project, points[0], points[1], radius);
+    const [a, b, c] = points.map((point) => project(...point)), r = radius * scale;
+    const direction = (p, q) => {
+      const length = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      return [(q[0] - p[0]) / length, (q[1] - p[1]) / length];
+    };
+    const d0 = direction(a, b), d1 = direction(b, c);
+    const n0 = [-d0[1], d0[0]], n1 = [-d1[1], d1[0]];
+    const denominator = 1 + n0[0] * n1[0] + n0[1] * n1[1];
+    const middle = [(n0[0] + n1[0]) / denominator, (n0[1] + n1[1]) / denominator];
+    const offset = (p, n, side) => [p[0] + n[0] * r * side, p[1] + n[1] * r * side];
+    const start = offset(a, d0, -1), end = offset(c, d1, 1);
+    const outline = [offset(start, n0, 1), offset(b, middle, 1), offset(end, n1, 1),
+      offset(end, n1, -1), offset(b, middle, -1), offset(start, n0, -1)];
+    return poly(fillet(outline, outline.map(() => r), 6));
+  }
+
+  function seatAt(x, angle) {
+    const s = Math.sin(rad(angle)), c = Math.cos(rad(angle));
+    return (u, v, w) => P(x + u, LENGTH * s + v * c + w * s, TOP - LENGTH * c + v * s - w * c);
+  }
+
+  const group = mk("g", {}, svg);
+  const [ground, inset] = rings(-30, -38, 82, 52, 9, 1.5);
+  put(solid(group), prism(P, front, ground, inset, -3, 0));
+  function leg(x, y) {
+    mk("path", { d: tube(P, [x, y, 2], [x, 0, 90], 2), class: "sil" }, group);
+  }
+  leg(-22, -31); leg(74, -31);
+  mk("path", { d: tube(P, [-27, 0, 90], [79, 0, 90], 2.5), class: "sil" }, group);
+  leg(-22, 31);
+
+  const swings = REST.map((angle, i) => {
+    const swing = mk("g", {}, group);
+    const left = mk("path", { class: "nf" }, swing);
+    const right = mk("path", { class: "nf" }, swing);
+    const stack = mk("g", {}, swing);
+    const seat = mk("g", {}, stack);
+    const back = mk("path", { class: "lo" }, seat);
+    const face = mk("path", { class: "sil" }, seat);
+    const limbs = [-1, 1].map(() => ({
+      arm: mk("path", { class: "sil" }, stack), leg: mk("path", { class: "sil" }, stack), shoe: mk("path", { class: "sil" }, stack),
+    }));
+    const body = solid(stack);
+    const hands = [-1, 1].map(() => mk("path", { class: "sil" }, stack));
+    const head = mk("path", { class: "sil" }, stack);
+    stack.append(hands[1]);
+    const hair = mk("path", { class: "nf lo" }, stack), mouth = mk("path", { class: "nf lo" }, stack);
+    const eyes = [-1, 1].map(() => mk("circle", { r: 0.65 * scale, class: "dot m" }, stack));
+    return { index: i, x: i * GAP, angle: tween(angle), drawn: NaN, up: true, left, right, stack, seat, back, face, limbs, body, head, hands, hair, mouth, eyes };
+  });
+  leg(74, 31);
+
+  function draw(sw, angle) {
+    const at = seatAt(sw.x, angle);
+    const top = poly(SEAT.map((q) => at(q.u, q.v, 0)));
+    const bottom = poly(SEAT.map((q) => at(q.u, q.v, THICKNESS)));
+    const up = Math.cos(rad(angle)) - Math.sin(rad(angle)) * cameraY > 0;
+    sw.left.setAttribute("d", seg(P(sw.x - CHAIN, 0, TOP), at(-CHAIN, 0, 0)));
+    sw.right.setAttribute("d", seg(P(sw.x + CHAIN, 0, TOP), at(CHAIN, 0, 0)));
+    sw.back.setAttribute("d", up ? bottom : top);
+    sw.face.setAttribute("d", up ? top : bottom);
+    // The kids sit upright instead of rotating rigidly with their seats. Hands stay on the chains.
+    const lean = rad(angle * 0.35), s = Math.sin(rad(angle)), c = Math.cos(rad(angle));
+    const kidAt = (u, v, w) => Math.abs(u) === CHAIN ? at(u, v, w) :
+      P(sw.x + u, LENGTH * s + v * Math.cos(lean) + w * Math.sin(lean), TOP - LENGTH * c + v * Math.sin(lean) - w * Math.cos(lean));
+    [-1, 1].forEach((side, i) => {
+      const arm = [[side * 3.5, 0, -11], [side * 7, 0, -10], [side * CHAIN, 0, -18]];
+      const leg = [[side * 2.8, 2, -1], [side * 2.8, 8, 0], [side * 2.8, 10, 6]];
+      sw.limbs[i].arm.setAttribute("d", limb(kidAt, arm, 1.6));
+      sw.limbs[i].leg.setAttribute("d", limb(kidAt, leg, 2));
+      sw.limbs[i].shoe.setAttribute("d", tube(kidAt, [side * 2.8, 10, 6], [side * 2.8, 12.5, 6], 1.8));
+      sw.hands[i].setAttribute("d", tube(at, [side * CHAIN, 0, -18], [side * CHAIN, 0, -18], 1.6));
+      place(sw.eyes[i], kidAt(side * 2.2, 6, -21));
+    });
+    put(sw.body, {
+      sil: poly(hull(SHIRT.flatMap(([u, w]) => [kidAt(u, -3, w), kidAt(u, 3, w)]))),
+      crease: seg(kidAt(-3.5, 3, -2), kidAt(3.5, 3, -2)),
+    });
+    sw.head.setAttribute("d", poly(hull(HEAD.map((point) => kidAt(...point)))));
+    const curve = (a, b, c) => `M${kidAt(...a).join(",")}Q${kidAt(...b).join(",")} ${kidAt(...c).join(",")}`;
+    sw.hair.setAttribute("d", sw.index === 0 ? curve([-5, 3, -24], [-1, 6, -24], [4, 3, -26]) : curve([-5, 3, -24], [0, 6, -26], [5, 3, -24]));
+    sw.mouth.setAttribute("d", curve([-1.6, 6, -18.8], [0, 6.3, -17.3], [1.6, 6, -18.8]));
+    if (up !== sw.up) {
+      sw.up = up;
+      if (up) sw.stack.prepend(sw.seat);
+      else sw.stack.append(sw.seat);
+    }
+  }
+
+  const bands = swings.map((sw, i) => [P(sw.x, 0, TOP), seatAt(sw.x, REST[i])(0, 0, 0)]);
+  function hit(point) {
+    let chosen = -1, nearest = 22;
+    bands.forEach(([a, b], i) => {
+      const distance = distanceToSegment(point, a, b);
+      if (distance < nearest) { nearest = distance; chosen = i; }
+    });
+    return chosen;
+  }
+
+  const loop = register(stage, (_dt, now) => {
+    let moving = false;
+    for (const sw of swings) {
+      const angle = tval(sw.angle, now);
+      if (angle !== sw.drawn) { sw.drawn = angle; draw(sw, angle); }
+      if (!tdone(sw.angle, now)) moving = true;
+    }
+    return moving;
+  });
+  bag.add(loop.unregister);
+
+  function retarget(from) {
+    const now = performance.now(), bright = active < 0 ? MARK : active;
+    swings.forEach((sw, i) => {
+      const distance = Math.abs(i - from);
+      const angle = active < 0 ? REST[i] : i === active ? push : REST[i] + (push - REST[active]) * 0.35;
+      tset(sw.angle, angle, now, distance * 45);
+      for (const edge of [sw.left, sw.right, sw.face]) edge.classList.toggle("hi", i === bright);
+    });
+    read.textContent = active < 0 ? "rest" : `swing ${active + 1}`;
+    loop.wake();
+  }
+
+  function choose(next) {
+    if (next === active) return;
+    const from = next < 0 ? active : next;
+    active = next;
+    retarget(from);
+  }
+  retarget(MARK);
+  bag.add(pointer(stage, { move: (point) => choose(hit(point)), leave: () => choose(-1) }));
+  bag.add(() => svg.replaceChildren());
+  return {
+    set: (next) => { push = next; if (active >= 0) retarget(active); },
+    destroy: bag.dispose,
+  };
+}
+
+hairline({
+  name: "two-swings",
+  means: "Two kids on park swings: hover over either swing to push it forward, with its neighbour following less and later.",
+  rules: [1, 2, 4, 5, 8, 9],
+  range: [28, 36, 44],
+  mount,
+});
+</script>
 </body>
 </html>

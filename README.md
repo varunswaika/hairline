@@ -19,7 +19,9 @@ The figures, from the `means` line in each file:
 
 ## Running it
 
-Open any `hairline-<name>.html` in a browser. Nothing to install.
+Open `index.html` in a browser: all six figures, live, on one page in the site's pixel look. Each `hairline-<name>.html` is one figure on the engine's own bench, with a slider. Nothing to install.
+
+After changing a figure or the engine, refill the scripts in `index.html` with `node build-index.mjs` (`--check` only reports whether it is out of date).
 
 To rebuild or check a figure, run the skill's scripts from this folder by their path (commands from the skill's `SKILL.md`):
 
@@ -45,8 +47,9 @@ A finished set of six figures, archived on GitHub. `bloom` has no check images a
 | `.agents/skills/hairline-create/` | The skill: `SKILL.md`, rules, engine, bench page, build, validate and look scripts, two example figures. |
 | `.claude/skills/hairline-create` | A link to the same skill folder. |
 | `skills-lock.json` | Where the skill came from and its hash. |
-| `index.html` | The demo page that lists the figures. |
+| `index.html` | The demo page: all six figures on the shared varun-ui shell. |
+| `build-index.mjs` | Fills `index.html`'s kernel and figure scripts from the sources. |
 
 ## Licence
 
-The figures are MIT, see [LICENSE](LICENSE). The Hairline engine and tools in `.agents/skills/hairline-create/`, also inlined into each `hairline-*.html` page, are by Lucas Marques under the MIT licence; the notice is in that folder's `LICENSE` and at the end of the top-level one.
+The figures are MIT, see [LICENSE](LICENSE). The Hairline engine and tools in `.agents/skills/hairline-create/`, also inlined into `index.html` and each `hairline-*.html` page, are by Lucas Marques under the MIT licence; the notice is in that folder's `LICENSE` and at the end of the top-level one.
