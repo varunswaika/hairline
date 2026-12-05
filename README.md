@@ -2,11 +2,11 @@
 
 > **Archived.** No longer maintained. This repository is kept as a record and is read-only.
 
-Six interactive isometric line drawings ("figures") in the Hairline style, each one self-contained HTML page that responds to the pointer. They are built with Lucas Marques's [Hairline](https://github.com/lucasmarkes/hairline) engine (`kernel.js`) and page (`bench.html`), copied into `.agents/skills/hairline-create/` (source recorded in `skills-lock.json`); each figure is one `.js` file.
+Six isometric line drawings ("figures") that move with the pointer. Each is one HTML page. They use Lucas Marques's [Hairline](https://github.com/lucasmarkes/hairline) engine (`kernel.js`) and page (`bench.html`), copied into `.agents/skills/hairline-create/`. `skills-lock.json` records the source. Each figure is one `.js` file.
 
 [Live demo](https://varunagarwalofficial.github.io/hairline/) · [MIT licence](LICENSE)
 
-The figures, from the `means` line in each file:
+The figures:
 
 | Figure | What it shows |
 | --- | --- |
@@ -19,11 +19,11 @@ The figures, from the `means` line in each file:
 
 ## Running it
 
-Open `index.html` in a browser: all six figures, live, on one page in the site's pixel look. Each `hairline-<name>.html` is one figure on the engine's own bench, with a slider. Nothing to install.
+Open `index.html` in a browser to see all six figures on one page. Each `hairline-<name>.html` shows one figure on the engine's bench, with a slider. Nothing to install.
 
-After changing a figure or the engine, refill the scripts in `index.html` with `node build-index.mjs` (`--check` only reports whether it is out of date).
+After you change a figure or the engine, run `node build-index.mjs` to refill the scripts in `index.html`. `--check` reports whether it is out of date.
 
-To rebuild or check a figure, run the skill's scripts from this folder by their path (commands from the skill's `SKILL.md`):
+To rebuild or check a figure, run the skill's scripts from this folder:
 
 ```sh
 node .agents/skills/hairline-create/build.mjs <name>.js        # writes hairline-<name>.html
@@ -31,11 +31,11 @@ node .agents/skills/hairline-create/validate.mjs hairline-<name>.html
 node .agents/skills/hairline-create/look.mjs <name>.js --answer x,y,z --edge x,y,z
 ```
 
-`look.mjs` needs a browser and installs `playwright-core` once, outside this folder. It writes the `-look.png`, `-blind.png` and `-motion.png` sheets. The `-rest.png` and `-snap-buttons.png` images probably come from its `--zoom` option; that is not confirmed.
+`look.mjs` needs a browser. It installs `playwright-core` once, outside this folder, and writes the `-look.png`, `-blind.png` and `-motion.png` sheets.
 
 ## State
 
-A finished set of six figures, archived on GitHub. `bloom` has no check images and `swings` has no `-rest.png`.
+Finished and archived. `bloom` has no check images and `swings` has no `-rest.png`.
 
 ## Layout
 
@@ -47,7 +47,7 @@ A finished set of six figures, archived on GitHub. `bloom` has no check images a
 | `.agents/skills/hairline-create/` | The skill: `SKILL.md`, rules, engine, bench page, build, validate and look scripts, two example figures. |
 | `.claude/skills/hairline-create` | A link to the same skill folder. |
 | `skills-lock.json` | Where the skill came from and its hash. |
-| `index.html` | The demo page: all six figures on the shared varun-ui shell. |
+| `index.html` | The demo page: all six figures. |
 | `build-index.mjs` | Fills `index.html`'s kernel and figure scripts from the sources. |
 
 ## Licence
